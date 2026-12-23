@@ -1,4 +1,10 @@
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import type { ChangeEvent, KeyboardEvent } from 'react';
+import {
+  computeNextCaretPosition,
+  formatNumberWithCommas,
+  parseGroupedNumber,
+} from '../finance/numberInput';
 
 interface NumberFieldProps {
   label: string;
@@ -10,6 +16,24 @@ interface NumberFieldProps {
   prefix?: string;
   suffix?: string;
   hint?: string;
+  allowDecimal?: boolean;
+  groupThousands?: boolean;
+}
+
+function getStepDecimals(step: number): number {
+  if (!Number.isFinite(step) || step === 0) return 0;
+  const text = step.toString();
+  const expIndex = text.toLowerCase().indexOf('e-');
+  if (expIndex !== -1) {
+    return Number(text.slice(expIndex + 2));
+  }
+  const dotIndex = text.indexOf('.');
+  return dotIndex === -1 ? 0 : text.length - dotIndex - 1;
+}
+
+function roundToPrecision(value: number, step: number): number {
+  const decimals = getStepDecimals(step);
+  return decimals > 0 ? Number(value.toFixed(decimals)) : value;
 }
 
 export function NumberField({
@@ -22,8 +46,86 @@ export function NumberField({
   prefix,
   suffix,
   hint,
+  allowDecimal = true,
+  groupThousands = true,
 }: NumberFieldProps) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pendingCaretRef = useRef<number | null>(null);
+  const allowNegative = min === undefined || min < 0;
+
+  const formatRaw = (raw: string): string => {
+    const formatted = formatNumberWithCommas(raw, allowDecimal, allowNegative);
+    return groupThousands ? formatted : formatted.replace(/,/g, '');
+  };
+
+  const formatValue = (num: number): string => {
+    if (!Number.isFinite(num)) return '';
+    return formatRaw(String(num));
+  };
+
+  const clampValue = (num: number): number => {
+    let next = num;
+    if (min !== undefined && next < min) next = min;
+    if (max !== undefined && next > max) next = max;
+    return next;
+  };
+
+  const [focused, setFocused] = useState(false);
+  const [draft, setDraft] = useState(() => formatValue(value));
+
+  const displayedValue = focused ? draft : formatValue(value);
+
+  useLayoutEffect(() => {
+    const nextCaret = pendingCaretRef.current;
+    if (nextCaret === null) return;
+    pendingCaretRef.current = null;
+    const el = inputRef.current;
+    if (el && document.activeElement === el) {
+      el.setSelectionRange(nextCaret, nextCaret);
+    }
+  }, [draft]);
+
+  const handleFocus = () => {
+    setFocused(true);
+    setDraft(formatValue(value));
+  };
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    const prevCaret = e.target.selectionStart ?? raw.length;
+    const formatted = formatRaw(raw);
+    pendingCaretRef.current = computeNextCaretPosition(raw, prevCaret, formatted);
+    setDraft(formatted);
+
+    const parsed = parseGroupedNumber(formatted);
+    if (parsed !== null) {
+      onChange(parsed);
+    }
+  };
+
+  const handleBlur = () => {
+    const parsed = parseGroupedNumber(draft);
+    const clamped = clampValue(parsed ?? 0);
+    if (clamped !== value) {
+      onChange(clamped);
+    }
+    setFocused(false);
+    setDraft(formatValue(clamped));
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const delta = e.key === 'ArrowUp' ? step : -step;
+    const base = parseGroupedNumber(draft) ?? (Number.isFinite(value) ? value : 0);
+    const next = clampValue(roundToPrecision(base + delta, step));
+    const formatted = formatValue(next);
+    pendingCaretRef.current = formatted.length;
+    setDraft(formatted);
+    onChange(next);
+  };
+
   return (
     <div className="flex flex-col gap-1">
       <label
@@ -32,29 +134,24 @@ export function NumberField({
       >
         {label}
       </label>
-      <div className="relative flex items-center">
+      <div className="journal-input-group">
         {prefix && (
-          <span className="pointer-events-none absolute left-2.5 text-xs text-[var(--ink-faint)] tabular-nums">
-            {prefix}
-          </span>
+          <span className="journal-input-affix journal-input-affix-prefix">{prefix}</span>
         )}
         <input
+          ref={inputRef}
           id={id}
-          type="number"
-          className={`journal-input ${prefix ? 'pl-6' : ''} ${suffix ? 'pr-8' : ''}`}
-          value={Number.isFinite(value) ? value : ''}
-          min={min}
-          max={max}
-          step={step}
-          onChange={(e) => {
-            const next = e.target.value === '' ? 0 : Number(e.target.value);
-            if (Number.isFinite(next)) onChange(next);
-          }}
+          type="text"
+          inputMode={allowDecimal ? 'decimal' : 'numeric'}
+          className="journal-input-inner"
+          value={displayedValue}
+          onFocus={handleFocus}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
         />
         {suffix && (
-          <span className="pointer-events-none absolute right-2.5 text-xs text-[var(--ink-faint)] tabular-nums">
-            {suffix}
-          </span>
+          <span className="journal-input-affix journal-input-affix-suffix">{suffix}</span>
         )}
       </div>
       {hint && <span className="text-[11px] text-[var(--ink-faint)] leading-snug">{hint}</span>}
