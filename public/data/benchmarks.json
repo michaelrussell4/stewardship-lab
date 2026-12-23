@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-23T00:00:00Z",
+  "macro": {
+    "mortgage_30y": 7.15,
+    "treasury_10y": 5.03,
+    "cpi_yoy_pct": 3.7,
+    "as_of": "2026-12-17",
+    "source": "2026 Baseline (Freddie Mac / Treasury / BLS; auto-refreshable via FRED CSV workflow)"
+  },
+  "tax_years": {
+    "2025": {
+      "standard_deduction": {
+        "single": 15000,
+        "married_jointly": 30000
+      },
+      "brackets": {
+        "single": [
+          { "rate": 0.1, "upTo": 11925 },
+          { "rate": 0.12, "upTo": 48475 },
+          { "rate": 0.22, "upTo": 103350 },
+          { "rate": 0.24, "upTo": 197300 },
+          { "rate": 0.32, "upTo": 250525 },
+          { "rate": 0.35, "upTo": 626350 },
+          { "rate": 0.37, "upTo": null }
+        ],
+        "married_jointly": [
+          { "rate": 0.1, "upTo": 23850 },
+          { "rate": 0.12, "upTo": 96950 },
+          { "rate": 0.22, "upTo": 206700 },
+          { "rate": 0.24, "upTo": 394600 },
+          { "rate": 0.32, "upTo": 501050 },
+          { "rate": 0.35, "upTo": 751600 },
+          { "rate": 0.37, "upTo": null }
+        ]
+      },
+      "limits": {
+        "k401_employee": 23500,
+        "k401_catchup_50": 7500,
+        "k401_catchup_60_63": 11250,
+        "ira_contribution": 7000,
+        "ira_catchup_50": 1000,
+        "hsa_self": 4300,
+        "hsa_family": 8550,
+        "hsa_catchup_55": 1000,
+        "gift_exclusion_529": 19000,
+        "superfund_529_single": 95000,
+        "superfund_529_married": 190000,
+        "roth_529_lifetime_rollover": 35000
+      }
+    },
+    "2026": {
+      "standard_deduction": {
+        "single": 16100,
+        "married_jointly": 32200
+      },
+      "brackets": {
+        "single": [
+          { "rate": 0.1, "upTo": 12400 },
+          { "rate": 0.12, "upTo": 50400 },
+          { "rate": 0.22, "upTo": 105700 },
+          { "rate": 0.24, "upTo": 201775 },
+          { "rate": 0.32, "upTo": 256225 },
+          { "rate": 0.35, "upTo": 640600 },
+          { "rate": 0.37, "upTo": null }
+        ],
+        "married_jointly": [
+          { "rate": 0.1, "upTo": 24800 },
+          { "rate": 0.12, "upTo": 100800 },
+          { "rate": 0.22, "upTo": 211400 },
+          { "rate": 0.24, "upTo": 403550 },
+          { "rate": 0.32, "upTo": 512450 },
+          { "rate": 0.35, "upTo": 768700 },
+          { "rate": 0.37, "upTo": null }
+        ]
+      },
+      "limits": {
+        "k401_employee": 24500,
+        "k401_catchup_50": 8000,
+        "k401_catchup_60_63": 11250,
+        "ira_contribution": 7500,
+        "ira_catchup_50": 1100,
+        "hsa_self": 4400,
+        "hsa_family": 8750,
+        "hsa_catchup_55": 1000,
+        "gift_exclusion_529": 19000,
+        "superfund_529_single": 95000,
+        "superfund_529_married": 190000,
+        "roth_529_lifetime_rollover": 35000
+      }
+    }
+  }
+}

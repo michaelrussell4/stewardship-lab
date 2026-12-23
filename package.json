@@ -1,0 +1,29 @@
+{
+  "name": "stewardship-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Institutional personal finance decision studio: Roth vs. Traditional tax optimizer, multi-child 529 college planner, historical sequence-of-returns stress tester, and big-purchase payback lab.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.1.0"
+  }
+}

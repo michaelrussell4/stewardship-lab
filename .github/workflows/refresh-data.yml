@@ -1,0 +1,38 @@
+name: Refresh Macro Benchmarks (FRED)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "refresh-benchmarks"
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest FRED macro series
+        run: python scripts/update_benchmarks.py
+
+      - name: Commit and push only if benchmarks.json changed
+        run: |
+          if git diff --quiet public/data/benchmarks.json; then
+            echo "No changes in public/data/benchmarks.json; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/benchmarks.json
+          git commit -m "data: refresh FRED macro benchmarks"
+          git push

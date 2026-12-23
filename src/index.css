@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Raw palette tokens */
+  --bg-light: #fcfbfa;
+  --bg-dark: #121417;
+  --surface-light: #ffffff;
+  --surface-dark: #191d22;
+  --surface-subtle-light: #f4f5f7;
+  --surface-subtle-dark: #20252c;
+  --border-light: #d7dbe0;
+  --border-dark: #2d343e;
+  --border-strong-light: #aeb5bf;
+  --border-strong-dark: #434d5b;
+  --ink-light: #14181f;
+  --ink-dark: #eceef2;
+  --ink-muted-light: #4b5563;
+  --ink-muted-dark: #a2aab6;
+  --ink-faint-light: #6b7280;
+  --ink-faint-dark: #7d8694;
+
+  /* Institutional journal accents */
+  --navy-solid-light: #1e3a5f;
+  --navy-solid-dark: #2b5485;
+  --navy-text-light: #1e3a5f;
+  --navy-text-dark: #7aa7dc;
+  --burgundy-light: #8c1d40;
+  --burgundy-dark: #dd688b;
+  --forest-light: #1b6b4e;
+  --forest-dark: #4cb58d;
+  --slate-light: #5c6878;
+  --slate-dark: #94a3b8;
+  --amber-light: #8a5a14;
+  --amber-dark: #dfb065;
+
+  /* Fallback assignments (light default) */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-faint: var(--ink-faint-light);
+  --navy: var(--navy-solid-light);
+  --navy-ink: var(--navy-text-light);
+  --burgundy: var(--burgundy-light);
+  --forest: var(--forest-light);
+  --slate: var(--slate-light);
+  --amber: var(--amber-light);
+  --gridline: rgba(20, 24, 31, 0.09);
+
+  /* Fonts */
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dynamic light-dark tokens */
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-faint: var(--ink-faint-dark);
+    --navy: var(--navy-solid-dark);
+    --navy-ink: var(--navy-text-dark);
+    --burgundy: var(--burgundy-dark);
+    --forest: var(--forest-dark);
+    --slate: var(--slate-dark);
+    --amber: var(--amber-dark);
+    --gridline: rgba(236, 238, 242, 0.1);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-faint: light-dark(var(--ink-faint-light), var(--ink-faint-dark));
+    --navy: light-dark(var(--navy-solid-light), var(--navy-solid-dark));
+    --navy-ink: light-dark(var(--navy-text-light), var(--navy-text-dark));
+    --burgundy: light-dark(var(--burgundy-light), var(--burgundy-dark));
+    --forest: light-dark(var(--forest-light), var(--forest-dark));
+    --slate: light-dark(var(--slate-light), var(--slate-dark));
+    --amber: light-dark(var(--amber-light), var(--amber-dark));
+    --gridline: light-dark(rgba(20, 24, 31, 0.09), rgba(236, 238, 242, 0.11));
+  }
+
+  accent-color: var(--navy-ink);
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  padding: 0;
+  max-width: min(560px, calc(100vw - 2rem));
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  margin: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(12, 16, 22, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+/* Crisp journal controls */
+.journal-input {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease;
+}
+
+.journal-input:focus-visible {
+  outline: 2px solid var(--navy-ink);
+  outline-offset: 1px;
+  border-color: var(--navy-ink);
+}
+
+.journal-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.journal-rule-top {
+  border-top: 2px solid var(--navy);
+}
+
+.journal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.journal-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--navy-ink);
+}
+
+.journal-btn:focus-visible {
+  outline: 2px solid var(--navy-ink);
+  outline-offset: 2px;
+}
+
+.journal-btn-primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fcfbfa;
+}
+
+.journal-btn-primary:hover {
+  filter: brightness(1.08);
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+/* Theme toggle icon visibility without relying exclusively on JS classes */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+/* Responsive data table wrapper */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table-wrapper thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--surface-subtle);
+  z-index: 1;
+}
+
+/* Active tab indicator (shape + color, WCAG 1.4.1) */
+.module-tab {
+  position: relative;
+  border-bottom: 3px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.module-tab[aria-selected="true"],
+.module-tab[aria-current="page"] {
+  color: var(--navy-ink);
+  border-bottom-color: var(--navy-ink);
+}
+
+.module-tab:focus-visible {
+  outline: 2px solid var(--navy-ink);
+  outline-offset: -2px;
+}
+
+/* Range sliders consistent contrast */
+input[type="range"] {
+  accent-color: var(--navy-ink);
+}
+
+/* Legacy fallback for accent-color */
+@supports not (accent-color: var(--navy-ink)) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--navy-ink);
+    margin-top: -4.5px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
